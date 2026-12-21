@@ -365,13 +365,29 @@ a:hover { text-decoration-color: var(--gold); }
 .fchart th:first-child { text-align: left; padding-left: 0; }
 .fchart thead th { font-family: var(--display); font-weight: 600; font-size: 0.95rem; border-top: 0; }
 .fchart tbody th { font-weight: 400; }
+.fchart__rows--tight { gap: 0.65rem; }
+.fchart__rows--tight li { grid-template-columns: 7rem minmax(0, 1fr) 4rem; }
+.fchart__rows--tight + .fchart__sub { margin-top: 1.3rem; }
+.fchart__dot { position: absolute; top: 50%; left: calc(var(--p) * 100%); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--gold); border: 2px solid var(--white); }
+.fchart__key { display: inline-flex; align-items: center; gap: 0.45rem; margin-right: 1.1rem; }
+.fchart__keybar { width: 18px; height: 12px; border-radius: 0 3px 3px 0; background: #2f6f62; }
+.fchart__keydot { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+.fchart .receipt tbody td:nth-child(2) { text-align: left; }
+.fchart .receipt thead th:nth-child(2) { text-align: left; }
+.fchart .receipt tfoot th, .fchart .receipt tfoot td { border-top: 2px solid var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.35rem; text-align: right; padding: 0.7rem 0.6rem 0; }
+.fchart .receipt tfoot th { text-align: left; padding-left: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 640px) {
   .fchart { margin-inline: calc(-1 * var(--gutter) / 2); }
   .fchart__rows li { grid-template-columns: minmax(0, 1fr) 3rem; }
   .fchart__label { grid-column: 1 / -1; margin-bottom: 0.45rem; }
+  .fchart__rows--tight li { grid-template-columns: 5.6rem minmax(0, 1fr) 3.4rem; gap: 0 0.6rem; }
+  .fchart__rows--tight .fchart__label { grid-column: auto; margin-bottom: 0; font-size: 0.95rem; }
+  .fchart__rows--tight .fchart__value { font-size: 1.05rem; }
   .fchart table { font-size: 0.9rem; }
   .fchart th, .fchart td { padding-inline: 0.2rem; }
   .fchart thead th { font-size: 0.82rem; vertical-align: bottom; }
+  .fchart .receipt tfoot td { padding-right: 0.2rem; }
   .fchart tbody th { width: 34%; line-height: 1.35; }
 }
 

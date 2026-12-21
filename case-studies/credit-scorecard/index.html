@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A credit score you can add up by hand: case study | Isaac Opoku Nkansah</title>
+  <meta name="description" content="A credit scorecard built on 66,037 loans and checked on 100,422 later ones. What it gets right, what it cannot tell you, and how to build one yourself.">
+  <meta name="author" content="Isaac Opoku Nkansah">
+  <link rel="canonical" href="https://ionkansah.github.io/case-studies/credit-scorecard/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A credit score you can add up by hand">
+  <meta property="og:description" content="Built on 66,037 loans, checked on 100,422 later ones, and explainable to the customer.">
+  <meta property="og:url" content="https://ionkansah.github.io/case-studies/credit-scorecard/">
+  <meta property="og:image" content="https://ionkansah.github.io/assets/img/og-case-credit.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0f2e2b">
+  <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="mark" href="../../" aria-label="Isaac Opoku Nkansah, home page">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0f2e2b"/><rect x="11" y="10" width="4.5" height="20" rx="1.2" fill="#f4f6f2"/><circle cx="25.5" cy="20" r="7.2" fill="none" stroke="#d9a21b" stroke-width="4.5"/></svg>
+        <span>Isaac Opoku Nkansah</span>
+      </a>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="../../#work">Work</a></li>
+          <li><a href="../../#research">Research</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="story">
+      <header class="story__head">
+        <div class="wrap">
+          <h1>A credit score you can add up by hand</h1>
+          <p class="story__dek">Ten answers, ten numbers, one score. I built it on 66,037 loans and checked it on 100,422 later ones.</p>
+        </div>
+      </header>
+
+      <div class="wrap story__body">
+        <h2>Two questions before every loan</h2>
+        <p>A lender needs to know two things. How likely is this person not to repay? And what would that cost?</p>
+        <p>The answer also has to be explained. A customer who is turned down will ask why, and “the model said so” is not an answer. So I built the kind of model that lenders have long used for this: a scorecard, where every answer earns points and the points add up to a score.</p>
+
+        <h2>One borrower, added up</h2>
+        <figure class="fchart" aria-labelledby="receipt-title">
+          <figcaption>
+            <p class="fchart__title" id="receipt-title">An example borrower asking for $9,000</p>
+            <p class="fchart__sub">600 points means ten people repay for every one who does not. Every 40 points more doubles that.</p>
+          </figcaption>
+          <div class="fchart__tablewrap">
+            <table class="receipt">
+              <thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Points</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Loan purpose</th><td>Pay off credit cards</td><td>71</td></tr>
+                <tr><th scope="row">Card balance as a share of limit</th><td>30% to 45%</td><td>66</td></tr>
+                <tr><th scope="row">Loan as a share of income</th><td>10% to 20%</td><td>62</td></tr>
+                <tr><th scope="row">Late payments in last 2 years</th><td>None</td><td>60</td></tr>
+                <tr><th scope="row">Monthly debt as a share of income</th><td>13% to 16%</td><td>59</td></tr>
+                <tr><th scope="row">Time in job</th><td>Under 10 years</td><td>59</td></tr>
+                <tr><th scope="row">Length of credit history</th><td>6 to 16 years</td><td>57</td></tr>
+                <tr><th scope="row">Annual income</th><td>$45,000 to $60,000</td><td>55</td></tr>
+                <tr><th scope="row">Home</th><td>Rents</td><td>55</td></tr>
+                <tr><th scope="row">Credit applications in last 6 months</th><td>1</td><td>54</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row" colspan="2">Score</th><td>598</td></tr></tfoot>
+            </table>
+          </div>
+        </figure>
+        <p>A score of 598 means a 9.4% chance of not repaying. If the loan does fail, on average 59% of it is still owed and 91% of that is never recovered. Multiply those together and the expected loss on this loan is about $450.</p>
+        <p>The points come from logistic regression. I banded each input so that risk moves clearly in one direction, and left out the lender’s own grade, the interest rate, where the person lives, and anything recorded after the loan began.</p>
+
+        <h2>Right about the crowd</h2>
+        <p>I built the scorecard on loans from 2010 to 2012, then scored every loan from 2013. It predicted that 12.3% would not repay, and 12.3% did not. It predicted $81.5 million in losses. The real figure was $76.7 million, so it was 6% too cautious.</p>
+        <figure class="fchart" aria-labelledby="calib-title">
+          <figcaption>
+            <p class="fchart__title" id="calib-title">Share of 2013 loans not repaid, from the lowest scores to the highest</p>
+            <p class="fchart__sub"><span class="fchart__key"><i class="fchart__keybar"></i>What happened</span> <span class="fchart__key"><i class="fchart__keydot"></i>What the scorecard predicted</span></p>
+          </figcaption>
+          <ol class="fchart__rows fchart__rows--tight">
+            <li style="--v:0.907;--p:0.930">
+              <p class="fchart__label">471 to 549</p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__dot"></i></div>
+              <p class="fchart__value">22.7%<span class="visually-hidden"> actual, 23.2% predicted</span></p>
+            </li>
+            <li style="--v:0.692;--p:0.711">
+              <p class="fchart__label">549 to 561</p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__dot"></i></div>
+              <p class="fchart__value">17.3%<span class="visually-hidden"> actual, 17.8% predicted</span></p>
+            </li>
+            <li style="--v:0.628;--p:0.615">
+              <p class="fchart__label">561 to 570</p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__dot"></i></div>
+              <p class="fchart__value">15.7%<span class="visually-hidden"> actual, 15.4% predicted</span></p>
+            </li>
+            <li style="--v:0.567;--p:0.544">
+              <p class="fchart__label">570 to 578</p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__dot"></i></div>
+              <p class="fchart__value">14.2%<span class="visually-hidden"> actual, 13.6% predicted</span></p>
+            </li>
+            <li style="--v:0.492;--p:0.485">
+              <p class="fchart__label">578 to 585</p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__dot"></i></div>
+              <p class="fchart__value">12.3%<span class="visually-hidden"> actual, 12.1% predicted</span></p>
+            </li>
+            <li style="--v:0.432;--p:0.434">
+              <p class="fchart__label">585 to 592</p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__dot"></i></div>
+              <p class="fchart__value">10.8%<span class="visually-hidden"> actual, 10.9% predicted</span></p>
+            </li>
+            <li style="--v:0.390;--p:0.386">
+              <p class="fchart__label">592 to 600</p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__dot"></i></div>
+              <p class="fchart__value">9.7%<span class="visually-hidden"> actual, 9.7% predicted</span></p>
+            </li>
+            <li style="--v:0.341;--p:0.337">
+              <p class="fchart__label">600 to 610</p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__dot"></i></div>
+              <p class="fchart__value">8.5%<span class="visually-hidden"> actual, 8.4% predicted</span></p>
+            </li>
+            <li style="--v:0.290;--p:0.282">
+              <p class="fchart__label">610 to 623</p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__dot"></i></div>
+              <p class="fchart__value">7.2%<span class="visually-hidden"> actual, 7.1% predicted</span></p>
+            </li>
+            <li style="--v:0.190;--p:0.203">
+              <p class="fchart__label">623 to 696</p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__dot"></i></div>
+              <p class="fchart__value">4.8%<span class="visually-hidden"> actual, 5.1% predicted</span></p>
+            </li>
+          </ol>
+          <p class="fchart__sub">Ten equal groups of about 10,042 loans each.</p>
+        </figure>
+
+        <h2>Unsure about any one person</h2>
+        <p>Now take one borrower who repaid and one who did not, at random. The scorecard gives the first a higher score 63% of the time. A coin would manage 50%. That is useful across thousands of loans and weak evidence about one person.</p>
+        <p>I tried to beat it with gradient boosting, a flexible machine learning method, on the same ten inputs. It also reached 63%, so I kept the version people can read. LendingClub’s own grade reached 65%. The lender had more to go on, such as the borrower’s credit score, which is not in this file.</p>
+
+        <h2>Saying no has a price too</h2>
+        <p>Suppose the lender had declined everyone below 550. That is the riskiest tenth of borrowers, and it would have avoided 19% of the losses. It would also have cut interest income after losses by about $10 million, because those borrowers were charged enough to cover their risk on average.</p>
+        <p>So the model does not choose the cut-off. People do, once they add running costs, the cost of funding and how much risk they are willing to hold. The app lets you move the line and see both sides.</p>
+
+        <h2>What it cannot do</h2>
+        <ol class="story__asks">
+          <li><strong>Judge people the lender never approved.</strong> Applicants who were declined are not in the data.</li>
+          <li><strong>Travel without being rebuilt.</strong> This is one US lender in years when the economy was recovering. A UK lender or a recession would need fresh data and stress tests.</li>
+          <li><strong>Prove that it is fair.</strong> Leaving out sensitive fields is a start. Fairness needs its own tests, on data this file does not hold.</li>
+        </ol>
+
+        <h2>Build one yourself</h2>
+        <p>The notebook starts from a blank page and gets to the same points table in ten short steps, using only pandas and scikit-learn. Each step ends with a question to answer in your own words.</p>
+
+        <p class="story__links">
+          <a class="btn btn--solid" href="https://credit-scorecard-ion.streamlit.app/" data-goatcounter-click="app-credit-from-case">Open the app</a>
+          <a class="textlink" href="https://github.com/Ionkansah/Credit-Risk-Scorecard/blob/main/notebooks/Build%20a%20credit%20scorecard.ipynb" data-goatcounter-click="notebook-credit">Build it step by step</a>
+          <a class="textlink" href="https://github.com/Ionkansah/Credit-Risk-Scorecard">Read the code</a>
+        </p>
+        <p class="story__source">Data: LendingClub loan files, from the LendingClubData R package by Ryan Kuhn, MIT licence. This is a demonstration, not a credit decision or financial advice.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Isaac Opoku Nkansah. <a href="../../">Back to the home page</a></p>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+  <!-- Visit counter: no cookies. Dashboard at https://ionkansah.goatcounter.com -->
+  <script data-goatcounter="https://ionkansah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeout
 from playwright.sync_api import sync_playwright
 
 APPS = {
+    "Credit risk scorecard": "https://credit-scorecard-ion.streamlit.app/",
     "Pump failure dashboard": "https://pumpfailureprediction-bi95cz.streamlit.app/",
     "Term deposit targeting": "https://term-deposit-predictive-model-by-ion.streamlit.app/",
     "Tweet topic classifier": "https://ion-multi-class-classification.streamlit.app/",

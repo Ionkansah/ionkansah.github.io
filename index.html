@@ -144,6 +144,7 @@
             <h3>Fintech and risk</h3>
             <p class="help__what">I bring actuarial training and time on a bank's front line to financial data.</p>
             <ul class="help__proof">
+              <li><a href="case-studies/credit-scorecard/">Credit scorecard checked on 100,422 loans</a></li>
               <li><a href="#education">BSc Actuarial Science</a></li>
               <li><a href="#experience">Payments work at Amansie Rural Bank</a></li>
               <li><a href="https://github.com/Ionkansah/Term-Deposit-Predictive-Model">Targeting model built on 41,188 bank calls</a></li>
@@ -153,7 +154,7 @@
             <h3>Software development</h3>
             <p class="help__what">I build tools that people can open in a browser, and I keep the code public.</p>
             <ul class="help__proof">
-              <li><a href="#work">Four live apps</a></li>
+              <li><a href="#work">Five live apps</a></li>
               <li><a href="https://github.com/Ionkansah">Code on GitHub</a></li>
             </ul>
           </li>
@@ -169,6 +170,22 @@
         </div>
 
         <article class="project">
+          <a class="project__shot" href="https://credit-scorecard-ion.streamlit.app/" data-goatcounter-click="app-credit" aria-label="Open the credit risk scorecard">
+            <img src="assets/img/projects/credit.jpg" srcset="assets/img/projects/credit-small.jpg 550w, assets/img/projects/credit.jpg 1100w" sizes="(min-width: 960px) 600px, 100vw" width="1100" height="860" loading="lazy" alt="Credit risk scorecard showing predicted and actual default rates of 12.3%, and close agreement in ten score groups">
+          </a>
+          <div class="project__body">
+            <h3>Credit risk scorecard</h3>
+            <p class="project__lede">Estimates how likely a borrower is not to repay, what that would cost, and why, in points a customer can follow.</p>
+            <dl class="project__facts">
+              <div><dt>What I built</dt><dd>A points-based scorecard on 66,037 personal loans: weight of evidence bands, logistic regression, then expected loss from the chance of default, the amount owed and the share never recovered.</dd></div>
+              <div><dt>Result</dt><dd>On 100,422 later loans it predicted a 12.3% default rate and 12.3% defaulted. It predicted losses of $81m against $77m. It is accurate for groups, and modest at ranking individuals (AUC 0.63).</dd></div>
+              <div><dt>Tools</dt><dd>Python, scikit-learn, Streamlit, Plotly</dd></div>
+            </dl>
+            <p class="project__links"><a class="btn btn--solid btn--small" href="https://credit-scorecard-ion.streamlit.app/" data-goatcounter-click="app-credit">Open the app</a><a class="textlink" href="https://github.com/Ionkansah/Credit-Risk-Scorecard">Read the code</a><a class="textlink" href="case-studies/credit-scorecard/">Read the case study</a></p>
+          </div>
+        </article>
+
+        <article class="project project--flip">
           <a class="project__shot" href="https://pumpfailureprediction-bi95cz.streamlit.app/" data-goatcounter-click="app-pump" aria-label="Open the pump failure risk dashboard">
             <img src="assets/img/projects/pump.jpg" srcset="assets/img/projects/pump-small.jpg 550w, assets/img/projects/pump.jpg 1100w" sizes="(min-width: 960px) 600px, 100vw" width="1100" height="860" loading="lazy" alt="Pump failure risk dashboard showing recall 82%, precision 95% and operating checks for one machine">
           </a>
@@ -184,7 +201,7 @@
           </div>
         </article>
 
-        <article class="project project--flip">
+        <article class="project">
           <a class="project__shot" href="https://term-deposit-predictive-model-by-ion.streamlit.app/" data-goatcounter-click="app-term-deposit" aria-label="Open the term deposit campaign targeting app">
             <img src="assets/img/projects/term-deposit.jpg" srcset="assets/img/projects/term-deposit-small.jpg 550w, assets/img/projects/term-deposit.jpg 1100w" sizes="(min-width: 960px) 600px, 100vw" width="1100" height="860" loading="lazy" alt="Gains chart showing that calling the top 20% of ranked clients reaches 65% of subscribers">
           </a>
@@ -200,7 +217,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project project--flip">
           <a class="project__shot" href="https://nets-demo-isaac.streamlit.app/" data-goatcounter-click="app-nets" aria-label="Open the NETs clinical registry prototype">
             <img src="assets/img/projects/nets.jpg" srcset="assets/img/projects/nets-small.jpg 550w, assets/img/projects/nets.jpg 1100w" sizes="(min-width: 960px) 600px, 100vw" width="1100" height="860" loading="lazy" alt="Clinical registry prototype showing 87 synthetic patients, data quality of 89% and tumour site distribution">
           </a>
@@ -216,7 +233,7 @@
           </div>
         </article>
 
-        <article class="project project--flip">
+        <article class="project">
           <a class="project__shot" href="https://ion-multi-class-classification.streamlit.app/" data-goatcounter-click="app-tweets" aria-label="Open the tweet topic classifier">
             <img src="assets/img/projects/tweet-topics.jpg" srcset="assets/img/projects/tweet-topics-small.jpg 550w, assets/img/projects/tweet-topics.jpg 1100w" sizes="(min-width: 960px) 600px, 100vw" width="1100" height="860" loading="lazy" alt="Tweet topic classifier predicting Sports and Gaming with 88% confidence">
           </a>

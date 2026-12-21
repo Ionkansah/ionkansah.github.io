@@ -25,8 +25,8 @@ GitHub pauses scheduled workflows in a repository that has had no commits for 60
 
 ## Updating the CV
 
-Edit `_cv/cv.html`, then run `python _cv/build.py` from the repository root. It rebuilds the PDF and prints the page height, which must stay at 297 mm for one page.
+Edit `_cv/cv.html`, then run `python _cv/build.py` from the repository root. It rebuilds the PDF and stops with a warning if the CV runs past one page.
 
 ## Visit counter
 
-Both pages load [GoatCounter](https://www.goatcounter.com/), which uses no cookies. Links with `data-goatcounter-click` (CV downloads, app links, YouTube) are counted as clicks. The dashboard is at https://ionkansah.goatcounter.com.
+Every page loads [GoatCounter](https://www.goatcounter.com/), which uses no cookies. Links with `data-goatcounter-click` (CV downloads, app links, YouTube) are counted as clicks. The dashboard is at https://ionkansah.goatcounter.com.

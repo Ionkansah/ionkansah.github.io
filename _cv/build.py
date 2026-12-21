@@ -5,6 +5,7 @@ Run from the repository root:
     python _cv/build.py
 """
 import os
+import re
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -17,7 +18,9 @@ with sync_playwright() as p:
     page = browser.new_page()
     page.goto((ROOT / "_cv" / "cv.html").as_uri())
     page.evaluate("document.fonts.ready")
-    height_mm = page.evaluate("document.body.scrollHeight") / 96 * 25.4
     page.pdf(path=str(OUT), prefer_css_page_size=True, print_background=True, tagged=True)
     browser.close()
-print(f"{OUT.name}: content is {height_mm:.0f} mm tall (A4 is 297)")
+pages = len(re.findall(rb"/Type\s*/Page\b", OUT.read_bytes()))
+print(f"{OUT.name}: {pages} page(s)")
+if pages != 1:
+    raise SystemExit("The CV has run onto another page. Cut some words and build again.")
