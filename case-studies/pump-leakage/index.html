@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 0.98 that wasn't: a case study in data leakage | Isaac Opoku Nkansah</title>
+  <meta name="description" content="A pump failure model scored 0.98. A review found the answer hidden in its inputs. What leaked, what the model scores without it, and what it still cannot do.">
+  <meta name="author" content="Isaac Opoku Nkansah">
+  <link rel="canonical" href="https://ionkansah.github.io/case-studies/pump-leakage/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The 0.98 that wasn't: finding leakage in my own model">
+  <meta property="og:description" content="A near perfect score, the answer hidden in the inputs, and what the model scores without it.">
+  <meta property="og:url" content="https://ionkansah.github.io/case-studies/pump-leakage/">
+  <meta property="og:image" content="https://ionkansah.github.io/assets/img/og-case-pump.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0f2e2b">
+  <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="mark" href="../../" aria-label="Isaac Opoku Nkansah, home page">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0f2e2b"/><rect x="11" y="10" width="4.5" height="20" rx="1.2" fill="#f4f6f2"/><circle cx="25.5" cy="20" r="7.2" fill="none" stroke="#d9a21b" stroke-width="4.5"/></svg>
+        <span>Isaac Opoku Nkansah</span>
+      </a>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="../../#work">Work</a></li>
+          <li><a href="../../#research">Research</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="story">
+      <header class="story__head">
+        <div class="wrap">
+          <h1>The <span class="story__strike">0.98</span> that wasn’t</h1>
+          <p class="story__dek">Finding leakage in my own pump failure model, and what it scores without it.</p>
+        </div>
+      </header>
+
+      <div class="wrap story__body">
+        <h2>A result that looked too good</h2>
+        <p>I built a model that predicts machine failure from sensor readings, first as an MSc assignment. The data holds 10,000 records and 339 failures. On its test set the model caught 59 of 61 failures and raised no false alarms. That is an F1 score of 0.98.</p>
+        <p>Real failures are rarely that tidy. When I reviewed the project for my portfolio, that score was the first thing to question.</p>
+
+        <h2>Where the answer was hiding</h2>
+        <p>The dataset carries five flags: tool wear, heat dissipation, power, overstrain and random failure. Each one records the type of failure that happened. Nobody can know them until the machine has already failed.</p>
+        <p>The notebook did have a line that dropped those flags. Just below it, the inputs were built again from the full table, and the flags came back in. The model was trained on that second version.</p>
+        <p>To see how much the flags gave away, I tested a rule with no machine learning in it: if any flag is set, predict failure. That rule scores 0.96 across all 10,000 records. The model had mostly learned to read the answer.</p>
+
+        <h2>What it scores without them</h2>
+        <figure class="fchart" aria-labelledby="fchart-title">
+          <figcaption>
+            <p class="fchart__title" id="fchart-title">F1 score on failures, same model and same 2,000 test records</p>
+            <p class="fchart__sub">The thin line shows the 95% range from 5,000 resamples of the test set.</p>
+          </figcaption>
+          <ol class="fchart__rows">
+            <li style="--v:.977;--lo:.95;--hi:1">
+              <p class="fchart__label">Sensors and failure flags <span>Not usable: the flags leak the answer</span></p>
+              <div class="fchart__track"><i class="fchart__bar fchart__bar--void"></i><i class="fchart__range"></i></div>
+              <p class="fchart__value">0.98</p>
+            </li>
+            <li style="--v:.769;--lo:.68;--hi:.85">
+              <p class="fchart__label">Sensors only <span>Five readings</span></p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__range"></i></div>
+              <p class="fchart__value">0.77</p>
+            </li>
+            <li style="--v:.882;--lo:.82;--hi:.94">
+              <p class="fchart__label">Sensors, product type and physics <span>The version in the live app</span></p>
+              <div class="fchart__track"><i class="fchart__bar"></i><i class="fchart__range"></i></div>
+              <p class="fchart__value">0.88</p>
+            </li>
+          </ol>
+          <div class="fchart__tablewrap">
+            <table>
+              <caption>The same three versions, on 68 real failures</caption>
+              <thead><tr><th scope="col">Inputs</th><th scope="col">Caught</th><th scope="col">False alarms</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Sensors and failure flags</th><td>65</td><td>0</td><td>1.00</td><td>0.96</td></tr>
+                <tr><th scope="row">Sensors only</th><td>50</td><td>12</td><td>0.81</td><td>0.74</td></tr>
+                <tr><th scope="row">Sensors, product type and physics</th><td>56</td><td>3</td><td>0.95</td><td>0.82</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+        <p>Taking the flags out moved F1 from 0.98 to 0.77. That is what five sensor readings can honestly do here.</p>
+        <p>I then added the product type, and three physics features calculated from the same five sensors: the gap between process and air temperature, the power drawn, and tool wear multiplied by torque. F1 rose to 0.88. With only 68 failures in the test set a few records can move the score, so I resampled the test set 5,000 times. The version with physics features won every time.</p>
+
+        <h2>What it still cannot do</h2>
+        <p>It misses 12 of the 68 failures. Nine of those are tool wear failures, which this dataset triggers at a random point between 200 and 240 minutes of wear. No model can time them exactly, so the dashboard warns about any tool past 200 minutes, whatever the score says.</p>
+        <p>The data is also simulated, and some of its failure rules follow the same physics as my new features. On a real pump I would expect a smaller gain. I would retrain on the site's own sensor and maintenance history before anyone relied on it.</p>
+
+        <h2>What I now ask of every model</h2>
+        <ol class="story__asks">
+          <li><strong>When is each input known?</strong> If it is only recorded after the event, it goes.</li>
+          <li><strong>Does a simple rule come close to the model?</strong> If one input nearly solves the problem, find out why before celebrating.</li>
+          <li><strong>How far could the score move?</strong> Report a range as well as a number.</li>
+        </ol>
+
+        <p class="story__links">
+          <a class="btn btn--solid" href="https://pumpfailureprediction-bi95cz.streamlit.app/" data-goatcounter-click="app-pump-from-case">Open the app</a>
+          <a class="textlink" href="https://github.com/Ionkansah/Pump-Failure-Prediction-Dashboard">Read the code</a>
+          <a class="textlink" href="https://github.com/Ionkansah/Pump-Failure-Prediction-Dashboard/blob/main/scripts/case_study_numbers.py">Rerun these numbers</a>
+        </p>
+        <p class="story__source">Data: AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Isaac Opoku Nkansah. <a href="../../">Back to the home page</a></p>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+  <!-- Visit counter: no cookies. Dashboard at https://ionkansah.goatcounter.com -->
+  <script data-goatcounter="https://ionkansah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
